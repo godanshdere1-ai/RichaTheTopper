@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richa The Topper</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c3fc5"><style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #100d27;
+    color: white;
+    text-align: center;
+}
+header {
+    background: linear-gradient(135deg,#7138e8,#bd55e8);
+    padding: 30px 15px;
+    border-radius: 0 0 30px 30px;
+}
+h1 { font-size: 29px; }
+.container { padding: 18px; }
+.card {
+    background: #211b42;
+    margin: 14px 0;
+    padding: 20px;
+    border-radius: 18px;
+    text-align: left;
+}
+.card h2 { color: #d4a5ff; }
+button {
+    background: #a34cff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏆 Richa The Topper</h1>
+<p>Your Smart Study Partner</p>
+</header>
+
+<div class="container">
+
+
+
+<div class="card" onclick="showTips()">
+<h2>📚 Study Tips</h2>
+<p>Click Here to Explore Useful Study Tips.</p>
+</div>
+
+<div class="card" onclick="showTimeTips()">
+<h2>⏰ Time Management</h2>
+<p>Learn to Manage Your Time Effectively.</p>
+</div>
+<div class="card" onclick="showMemoryTips()">
+<h2>🧠 Memory Tips</h2>
+<p>Learn Faster and Remember More.</p></div>
+<div class="card" onclick="showTimeTips()">
+<h2>⏰ Time Management</h2>
+<p>Learn to Manage Your Time Effectively.</p>
+</div>
+<div class="card" onclick="showMemoryTips()">
+<h2>🧠 Memory Tips</h2>
+<p>Learn Faster and Remember More.</p></div>
+<div class="card" onclick="showQuiz()" style="background:red !important;">
+  
+
+<div class="card" onclick="showExamTips()">
+<h2>📝 Exam Preparation</h2>
+<p>Prepare Smartly and Score Better.</p>
+</div>
+
+<div class="card" onclick="showDailyGoals()">
+<h2>🎯 Daily Goals</h2>
+  <h2>📝 Daily Quiz</h2>
+  <p>Test Your Knowledge Every Day.</p>
+</div>
+
+<div class="card" onclick="showExamTips()">
+<h2>📝 Exam Preparation</h2>
+<p>Prepare Smartly and Score Better.</p>
+</div>
+
+<div class="card" onclick="showDailyGoals()">
+<h2>🎯 Daily Goals</h2>
+<p>Set Three Study Goals to Complete Today.</p>
+</div>
+
+<div class="card" onclick="showMotivation()">
+<h2>🌟 Motivation</h2>
+<p>Consistent Small Efforts Lead to Great Success!</p>
+</div>
+
+</div>
+<script>
+function showTips() {
+  alert("STUDY TIPS\n\n1. Study Every Day - Follow a regular study routine.\n2. Make Notes - Write down important points.\n3. Revise Daily - Review what you have learned.\n4. Avoid Distractions - Stay focused while studying.\n5. Take Breaks - Give your mind time to rest.");
+}
+
+function showMemoryTips() {
+  alert("MEMORY TIPS\n\n1. Active Recall - Test yourself without looking at notes.\n2. Spaced Repetition - Revise topics regularly.\n3. Mind Mapping - Connect ideas using diagrams.\n4. Practice Tests - Solve questions regularly.\n5. Daily Revision - Review what you learned every day.");
+}
+function showTimeTips() {
+  alert("TIME MANAGEMENT TIPS\n\n1. Set Daily Goals - Plan your tasks every day.\n2. Create a Timetable - Give time to every subject.\n3. Avoid Distractions - Stay focused while studying.\n4. Take Short Breaks - Refresh your mind regularly.\n5. Follow a Routine - Study at a fixed time every day.");
+}
+function showQuiz() {
+  alert("DAILY QUIZ\n\nYour Quiz is Coming Soon!");
+}
+function showExamTips() {
+  alert("EXAM PREPARATION TIPS\n\n1. Revise Daily - Review your lessons every day.\n2. Practice Papers - Solve previous question papers.\n3. Make Short Notes - Write important points.\n4. Manage Time - Practice answering within time limits.\n5. Stay Confident - Believe in your preparation.");
+}
+function showDailyGoals() {
+  const overlay = document.createElement("div");
+
+  overlay.style.cssText = "position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;";
+
+  overlay.innerHTML = `
+    <div style="background:white;color:#222;padding:25px;border-radius:15px;width:100%;max-width:350px;">
+      <h2>🎯 DAILY GOALS</h2>
+      <p>Complete your daily tasks:</p>
+
+      <label><input type="checkbox"> Complete Homework</label><br><br>
+      <label><input type="checkbox"> Revise Today's Lessons</label><br><br>
+      <label><input type="checkbox"> Practice Mathematics</label><br><br>
+
+      <p id="goalProgress">0 of 3 completed</p>
+
+      <button id="closeGoals" style="padding:10px 20px;background:#6c3fc5;color:white;border:0;border-radius:8px;">Close</button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  const boxes = overlay.querySelectorAll('input[type="checkbox"]');
+  const progress = overlay.querySelector("#goalProgress");
+
+  boxes.forEach(box => {
+    box.addEventListener("change", () => {
+      const completed = [...boxes].filter(b => b.checked).length;
+      progress.textContent = completed + " of 3 completed";
+    });
+  });
+
+  overlay.querySelector("#closeGoals").addEventListener("click", () => {
+    overlay.remove();
+  });
+}
+
+function showMotivation() {
+  alert("KEEP GOING!\n\nBelieve in Yourself.\nStay Focused.\nWork Hard Every Day.\nSmall Steps Lead to Big Success!");
+}
+</script>
+</body>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+</script>
+</html>
