@@ -1,11 +1,16 @@
 {
+  "id": "./",
   "name": "Richa The Topper",
   "short_name": "Richa",
+  "description": "A smart study partner for students in grades 5 to 10.",
+  "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#1e1b4b",
   "theme_color": "#6c3fc5",
+  "categories": ["education", "books"],
   "icons": [
     {
       "src": "icons/icon-512.png",
