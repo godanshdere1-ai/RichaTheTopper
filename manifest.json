@@ -1,3 +1,4 @@
+
 {
   "id": "./",
   "name": "Richa The Topper",
@@ -10,7 +11,11 @@
   "orientation": "portrait",
   "background_color": "#1e1b4b",
   "theme_color": "#6c3fc5",
-  "categories": ["education", "books"],
+  "categories": [
+    "books",
+    "books &amp; reference",
+    "education"
+  ],
   "icons": [
     {
       "src": "icons/icon-512.png",
