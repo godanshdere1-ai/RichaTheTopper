@@ -1,0 +1,15 @@
+{
+  "packageId": "com.richathetopper.app",
+  "host": "godanshdere1-ai.github.io",
+  "name": "Richa The Topper",
+  "launcherName": "Richa",
+  "display": "standalone",
+  "startUrl": "/RichaTheTopper/index.html",
+  "iconUrl": "https://godanshdere1-ai.github.io/RichaTheTopper/icons/icon-512.png",
+  "themeColor": "#6c3fc5",
+  "navigationColor": "#6c3fc5",
+  "backgroundColor": "#1e1b4b",
+  "enableNotifications": false,
+  " appVersionName": "1.0",
+  "appVersionCode": 1
+}
