@@ -11,7 +11,37 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check project files
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Decode signing key
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > richa-release-new.jks
+
+      - name: Build Android app
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          ls -la
-          cat manifest.json
+          bubblewrap build \
+            --manifest=twa-manifest.json \
+            --signingKeyPath=richa-release-new.jks \
+            --signingKeyAlias=richa
+
+      - name: Upload Android files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Richa-The-Topper-Android
+          path: |
+            app-release-signed.apk
+            app-release-bundle.aab
